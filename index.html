@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEST-ARENA & ANALITIKA — Aqlli Test va Bilim Tahlili Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #090514;
+      --bg-card: #120B24;
+      --bg-elevated: #1A1035;
+      --bg-input: #0D071C;
+      --border: #271A47;
+      --border-glow: rgba(139, 92, 246, 0.45);
+      --text-main: #FFFFFF;
+      --text-muted: #A79EC4;
+      --violet: #8B5CF6;
+      --cyan: #06B6D4;
+      --magenta: #EC4899;
+      --grad-main: linear-gradient(135deg, #8B5CF6 0%, #EC4899 55%, #06B6D4 100%);
+      --grad-btn: linear-gradient(90deg, #8B5CF6 0%, #EC4899 100%);
+      --grad-cyan: linear-gradient(90deg, #06B6D4 0%, #8B5CF6 100%);
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #F43F5E;
+      --radius: 14px;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.12) 0%, transparent 45%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Yozuvlar ustidagi maxsus animatsiya (Kinetic Sweep & Glow) */
+    .animated-heading {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(90deg, #FFFFFF 0%, #06B6D4 25%, #EC4899 50%, #8B5CF6 75%, #FFFFFF 100%);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 4.5s linear infinite;
+    }
+
+    .animated-heading::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -6px;
+      width: 45%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--grad-main);
+      box-shadow: 0 0 14px var(--cyan), 0 0 24px var(--magenta);
+      animation: beamSlide 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes textShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 250% center; }
+    }
+
+    @keyframes beamSlide {
+      0% { transform: translateX(0%); opacity: 0.65; }
+      100% { transform: translateX(120%); opacity: 1; }
+    }
+
+    .glow-word {
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+
+    /* Header & Multi-Page Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 5, 20, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: var(--grad-btn);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      padding: 5px 10px;
+      border-radius: 9px;
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.45);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(139, 92, 246, 0.14);
+      border-color: rgba(139, 92, 246, 0.3);
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: var(--grad-btn);
+      box-shadow: 0 4px 18px rgba(236, 72, 153, 0.35);
+    }
+
+    .nav-btn-super {
+      border-color: rgba(6, 182, 212, 0.45);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    /* Alohida sahifalar konteyneri */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .page-view {
+      display: none;
+      animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Tugmalar */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--grad-btn);
+      color: #fff;
+      box-shadow: 0 6px 22px rgba(236, 72, 153, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(236, 72, 153, 0.55); }
+
+    .btn-cyan {
+      background: var(--grad-cyan);
+      color: #fff;
+      box-shadow: 0 6px 22px rgba(6, 182, 212, 0.3);
+    }
+    .btn-cyan:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(6, 182, 212, 0.5); }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: #fff;
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--cyan); background: var(--bg-elevated); }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      color: var(--danger);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    .btn-sm { padding: 7px 14px; font-size: 0.84rem; }
+
+    /* Formalar */
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+    }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; color: #D8D2EB; margin-bottom: 6px; }
+
+    /* Kartochkalar */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .glow-card {
+      background: linear-gradient(180deg, rgba(26, 16, 53, 0.95) 0%, rgba(18, 11, 36, 0.98) 100%);
+      border: 1px solid rgba(236, 72, 153, 0.45);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: 0 0 35px rgba(139, 92, 246, 0.22);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+
+    /* Sahifa 1: Bosh Sahifa */
+    .hero-banner {
+      text-align: center;
+      max-width: 820px;
+      margin: 24px auto 48px;
+    }
+    .hero-banner h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 1.12rem;
+      margin-bottom: 30px;
+    }
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .feature-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 20px;
+    }
+
+    .feature-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .feature-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--violet);
+    }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      margin-bottom: 14px;
+      background: rgba(139, 92, 246, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+
+    /* Sahifa 2: O'quvchi kirishi */
+    .join-center-box {
+      max-width: 480px;
+      margin: 16px auto;
+    }
+    .code-input {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .code-chip {
+      display: inline-block;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.38);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 6px 6px 0 0;
+      transition: all 0.2s;
+    }
+    .code-chip:hover { background: var(--cyan); color: #090514; font-weight: 700; }
+
+    /* Sahifa 3: O'qituvchi kabineti */
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Sahifa 4: Tariflar */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 24px;
+    }
+    .price-amount {
+      font-size: 2rem;
+      font-weight: 900;
+      font-family: var(--font-mono);
+      margin: 12px 0;
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .price-list { list-style: none; margin: 16px 0 24px; color: var(--text-muted); font-size: 0.92rem; }
+    .price-list li { margin-bottom: 9px; }
+
+    /* Test xonasi & Analitika */
+    .exam-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      position: sticky;
+      top: 80px;
+      z-index: 40;
+    }
+    .timer-pill {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--magenta);
+      background: rgba(236, 72, 153, 0.14);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      padding: 6px 14px;
+      border-radius: 9px;
+    }
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .option-row:hover { border-color: var(--violet); background: var(--bg-elevated); }
+    .option-row input { width: auto; accent-color: var(--magenta); }
+
+    .topic-row { margin-bottom: 18px; }
+    .topic-head { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 7px; }
+    .bar-track { width: 100%; height: 11px; background: var(--bg-input); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+    /* Jadval */
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th { color: var(--cyan); font-size: 0.78rem; text-transform: uppercase; font-family: var(--font-mono); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      z-index: 999;
+      display: none;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 860px) {
+      .feature-cards, .teacher-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .hero-banner h1 { font-size: 2.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="navigateTo('home')">
+        <span class="brand-badge">TA</span>
+        <span>TEST-ARENA & ANALITIKA</span>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">Bosh sahifa</button>
+        <button class="nav-btn" data-page="student" onclick="navigateTo('student')">O‘quvchi kirishi</button>
+        <button class="nav-btn" data-page="teacher" onclick="navigateTo('teacher')">O‘qituvchi kabineti</button>
+        <button class="nav-btn" data-page="pricing" onclick="navigateTo('pricing')">Tariflar</button>
+        <button class="nav-btn nav-btn-super" data-page="superadmin" onclick="navigateTo('superadmin')">Super-Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SAHIFA 1: BOSH SAHIFA -->
+    <section id="page-home" class="page-view active">
+      <div class="hero-banner">
+        <span class="pill">EDTECH SAAS • O‘QUV MARKAZLARI UCHUN</span>
+        <h1>
+          <span class="animated-heading">Test natijasini emas,</span><br/>
+          <span class="glow-word">bilim bo‘shlig‘ini</span> aniqlang.
+        </h1>
+        <p>Har bir tugma o‘zining alohida ishchi muhitiga olib o‘tadi: o‘quvchilar 6 xonali kod bilan test ishlaydi, o‘qituvchilar 1 daqiqada test tuzadi, tizim esa mavzular bo‘yicha aniq tashxis qo‘yadi.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="navigateTo('student')">O‘quvchi sifatida testga kirish →</button>
+          <button class="btn btn-cyan" onclick="navigateTo('teacher')">O‘qituvchi kabinetini ochish</button>
+          <button class="btn btn-secondary" onclick="navigateTo('pricing')">Tariflarni ko‘rish</button>
+        </div>
+      </div>
+
+      <div class="feature-cards">
+        <div class="feature-item">
+          <div class="feature-icon">01</div>
+          <h3 style="margin-bottom:8px;">1 klikda test yaratish</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem;">O‘qituvchi tayyor savollar matnini joylaydi — tizim avtomatik ravishda 6 xonali kod va taymerli test yaratadi.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">02</div>
+          <h3 style="margin-bottom:8px;">Mavzular kesimida tahlil</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem;">Har bir savol mavzuga bog‘lanadi. O‘quvchi qaysi mavzuda xato qilganini rangli ko‘rsatkichlarda ko‘radi.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">03</div>
+          <h3 style="margin-bottom:8px;">Jonli reyting jadvali</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem;">O‘quv markazi va repetitorlar barcha guruh natijalarini bitta kabinetdan real vaqtda kuzatadi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAHIFA 2: ALOHIDA O'QUVCHI KIRISHI SAHIFASI -->
+    <section id="page-student" class="page-view">
+      <div class="join-center-box">
+        <div style="text-align:center; margin-bottom:24px;">
+          <span class="pill">O‘QUVCHI PORTALI</span>
+          <h2 style="font-size:2rem;"><span class="animated-heading">Testga kirish oynasi</span></h2>
+          <p style="color:var(--text-muted); font-size:0.92rem;">Ro‘yxatdan o‘tish shart emas — 6 xonali kodni kiriting</p>
+        </div>
+
+        <div class="glow-card">
+          <form onsubmit="startStudentExam(event)">
+            <div class="form-group">
+              <label>6 xonali test kodi *</label>
+              <input type="text" id="join-code" class="code-input" maxlength="6" placeholder="MAT101" required />
+            </div>
+            <div class="form-group">
+              <label>F.I.SH (To‘liq ismingiz) *</label>
+              <input type="text" id="join-student-name" placeholder="Masalan: Jasur Karimov" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Testni boshlash →</button>
+          </form>
+
+          <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); font-size:0.84rem; color:var(--text-muted);">
+            <span>Sinab ko‘rish uchun tayyor kodlar (ustiga bosing):</span><br/>
+            <div id="available-codes-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAHIFA 3: ALOHIDA TEST ISHLASH XONASI -->
+    <section id="page-exam" class="page-view">
+      <div class="exam-bar">
+        <div>
+          <h3 id="exam-title" style="color:var(--cyan);">Test nomi</h3>
+          <p id="exam-student-info" style="color:var(--text-muted); font-size:0.86rem;"></p>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="timer-pill" id="exam-timer">15:00</div>
+          <button class="btn btn-primary" onclick="submitStudentExam()">Yakunlash</button>
+        </div>
+      </div>
+      <div id="exam-questions-container"></div>
+    </section>
+
+    <!-- SAHIFA 4: ALOHIDA NATIJA VA MAVZULAR ANALITIKASI SAHIFASI -->
+    <section id="page-result" class="page-view">
+      <div class="glow-card" id="result-summary-box" style="margin-bottom:24px;"></div>
+      <div class="card" style="margin-bottom:24px;">
+        <h3 style="margin-bottom:6px;"><span class="animated-heading">Mavzular bo‘yicha bilim tahlili</span></h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:22px;">Har bir mavzu bo‘yicha o‘zlashtirish ko‘rsatkichi va tavsiyalar</p>
+        <div id="topic-analytics-bars"></div>
+      </div>
+      <div style="display:flex; gap:12px;">
+        <button class="btn btn-cyan" onclick="navigateTo('student')">Yana test ishlash</button>
+        <button class="btn btn-secondary" onclick="navigateTo('home')">← Bosh sahifaga qaytish</button>
+      </div>
+    </section>
+
+    <!-- SAHIFA 5: ALOHIDA O'QITUVCHI KABINETI SAHIFASI -->
+    <section id="page-teacher" class="page-view">
+      <div style="margin-bottom:26px;">
+        <span class="pill">O‘QITUVCHI VA MARKAZ KABINETI</span>
+        <h2 style="font-size:2rem;"><span class="animated-heading">O‘qituvchi boshqaruv paneli</span></h2>
+        <p style="color:var(--text-muted);">Yangi test tuzing, kod ulashing va o‘quvchilarning zaif mavzularini kuzating</p>
+      </div>
+
+      <div class="teacher-grid">
+        <div class="glow-card">
+          <h3 style="margin-bottom:14px;">1 klikda yangi test yaratish</h3>
+          <form onsubmit="createNewTest(event)">
+            <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:12px;">
+              <div class="form-group">
+                <label>Test nomi / Fan *</label>
+                <input type="text" id="t-title" placeholder="Matematika — Haftalik blok test" required />
+              </div>
+              <div class="form-group">
+                <label>Vaqt (daqiqa) *</label>
+                <input type="number" id="t-duration" value="15" min="1" max="180" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Savollar shabloni (Har bir savol alohida qatorda):</label>
+              <p style="font-size:0.78rem; color:var(--cyan); margin-bottom:8px; font-family:var(--font-mono);">
+                Savol | Mavzu | A) variant | B) variant | C) variant | D) variant | Javob: A
+              </p>
+              <textarea id="t-raw-questions" rows="7" required>2x + 6 = 14 tenglamani yeching | Chiziqli tenglamalar | A) 3 | B) 4 | C) 5 | D) 8 | Javob: B
+log2(32) ning qiymatini toping | Logarifmlar | A) 4 | B) 6 | C) 5 | D) 3 | Javob: C
+Uchburchakning ichki burchaklari yig‘indisi nechaga teng? | Geometriya | A) 90° | B) 360° | C) 180° | D) 270° | Javob: C</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Testni yaratish va kod olish</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:6px;">Faol testlar va kodlar</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Test nomi</th>
+                  <th>Kod</th>
+                  <th>Savollar</th>
+                  <th>Topshirdi</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-tests-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:26px 0 8px;">O‘quvchilar natijalari va zaif mavzular</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>O‘quvchi</th>
+                  <th>Kod</th>
+                  <th>Natija</th>
+                  <th>Zaif mavzu</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-results-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAHIFA 6: ALOHIDA TARIFLAR SAHIFASI -->
+    <section id="page-pricing" class="page-view">
+      <div style="text-align:center; max-width:680px; margin:0 auto 32px;">
+        <span class="pill">B2B SAAS TARIFLAR</span>
+        <h2 style="font-size:2.1rem;"><span class="animated-heading">O‘quv markazlari uchun tariflar</span></h2>
+        <p style="color:var(--text-muted);">1 oy bepul sinov muddati — qog‘ozbozlik va qo‘lda tekshirishdan voz keching</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span style="font-family:var(--font-mono); color:var(--cyan); font-size:0.84rem;">START</span>
+            <div class="price-amount">0 so‘m</div>
+            <ul class="price-list">
+              <li>✔ 1 nafar o‘qituvchi</li>
+              <li>✔ 30 tagacha o‘quvchi</li>
+              <li>✔ Cheksiz onlayn testlar</li>
+              <li>✔ Asosiy reyting jadvali</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary" onclick="navigateTo('teacher')">Bepul boshlash</button>
+        </div>
+
+        <div class="glow-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span style="font-family:var(--font-mono); color:var(--magenta); font-size:0.84rem;">REPETITOR PRO • MASHHUR</span>
+            <div class="price-amount">79 000 so‘m/oy</div>
+            <ul class="price-list">
+              <li>✔ 150 tagacha o‘quvchi</li>
+              <li>✔ Matndan 1 klikda test yaratish</li>
+              <li>✔ Mavzular kesimida chuqur analitika</li>
+              <li>✔ Ota-onalar uchun natija hisoboti</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="navigateTo('teacher')">1 oy bepul sinash</button>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span style="font-family:var(--font-mono); color:var(--violet); font-size:0.84rem;">O‘QUV MARKAZI</span>
+            <div class="price-amount">249 000 so‘m/oy</div>
+            <ul class="price-list">
+              <li>✔ Cheksiz o‘qituvchi va o‘quvchilar</li>
+              <li>✔ Blok testlar (3-5 fan birdaniga)</li>
+              <li>✔ Markaz brendi va maxsus domen</li>
+              <li>✔ 24/7 texnik yordam</li>
+            </ul>
+          </div>
+          <button class="btn btn-cyan" onclick="navigateTo('teacher')">Ulanish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAHIFA 7: ALOHIDA SUPER-ADMIN SAHIFASI -->
+    <section id="page-superadmin" class="page-view">
+      <div id="sa-login-box" class="glow-card" style="max-width:420px; margin:24px auto;">
+        <span class="pill">YOPIQ HUDUD</span>
+        <h3 style="margin-bottom:6px;">Super-Admin Kirish</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:18px;">Startap egasi uchun boshqaruv paneli</p>
+        <div class="form-group">
+          <label>Maxfiy kalit *</label>
+          <input type="password" id="sa-pass" placeholder="••••••••" />
+        </div>
+        <p id="sa-err" style="color:var(--danger); font-size:0.84rem; margin-bottom:12px; display:none;"></p>
+        <button class="btn btn-primary" style="width:100%;" onclick="loginSuperAdmin()">Tizimga kirish</button>
+      </div>
+
+      <div id="sa-panel" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+          <h2><span class="animated-heading">Startap Boshqaruv Paneli</span></h2>
+          <button class="btn btn-danger btn-sm" onclick="logoutSuperAdmin()">Chiqish</button>
+        </div>
+
+        <div class="pricing-grid" style="margin-bottom:24px;">
+          <div class="card">
+            <span style="color:var(--text-muted); font-size:0.86rem;">Jami yaratilgan testlar</span>
+            <div class="price-amount" id="sa-total-tests">0</div>
+          </div>
+          <div class="card">
+            <span style="color:var(--text-muted); font-size:0.86rem;">Topshirilgan testlar soni</span>
+            <div class="price-amount" id="sa-total-attempts">0</div>
+          </div>
+          <div class="card">
+            <span style="color:var(--text-muted); font-size:0.86rem;">Ulangan o‘quv markazlari</span>
+            <div class="price-amount">3 ta</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Tizimdagi barcha testlar</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Test nomi</th>
+                  <th>Savollar soni</th>
+                  <th>Amal</th>
+                </tr>
+              </thead>
+              <tbody id="sa-tests-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    TEST-ARENA & ANALITIKA &copy; 2026 — O‘quv markazlari va repetitorlar uchun aqlli baholash tizimi.
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const INITIAL_TESTS = [
+      {
+        code: "MAT101",
+        title: "Matematika — Abituriyent Blok Test #1",
+        duration: 15,
+        questions: [
+          { text: "x² - 5x + 6 = 0 tenglamaning ildizlari yig‘indisini toping.", topic: "Kvadrat tenglamalar", options: ["A) -5", "B) 5", "C) 6", "D) -6"], correct: "B" },
+          { text: "x² - 9 = 0 tenglamaning musbat ildizini toping.", topic: "Kvadrat tenglamalar", options: ["A) 3", "B) 9", "C) -3", "D) 0"], correct: "A" },
+          { text: "log₃(81) nimaga teng?", topic: "Logarifmlar", options: ["A) 3", "B) 27", "C) 4", "D) 9"], correct: "C" },
+          { text: "sin(30°) + cos(60°) qiymatini hisoblang.", topic: "Trigonometriya", options: ["A) 0.5", "B) 0", "C) 1.5", "D) 1"], correct: "D" }
+        ]
+      },
+      {
+        code: "ENG202",
+        title: "Ingliz tili — Grammar & Vocabulary",
+        duration: 10,
+        questions: [
+          { text: "She ___ to school every day.", topic: "Present Simple", options: ["A) go", "B) goes", "C) going", "D) gone"], correct: "B" },
+          { text: "If I ___ rich, I would travel the world.", topic: "Conditionals", options: ["A) am", "B) was", "C) were", "D) be"], correct: "C" },
+          { text: "They have lived here ___ 2020.", topic: "Present Perfect", options: ["A) for", "B) since", "C) from", "D) in"], correct: "B" }
+        ]
+      }
+    ];
+
+    let tests = JSON.parse(localStorage.getItem("ta_tests_v2")) || INITIAL_TESTS;
+    let results = JSON.parse(localStorage.getItem("ta_results_v2")) || [];
+    let currentExam = null;
+    let currentStudent = "";
+    let timerInterval = null;
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    const SA_HASH = "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918"; // "admin"
+
+    function saveStorage() {
+      localStorage.setItem("ta_tests_v2", JSON.stringify(tests));
+      localStorage.setItem("ta_results_v2", JSON.stringify(results));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3200);
+    }
+
+    // Har bir tugma bosilganda alohida sahifaga o'tish (URL hash bilan)
+    function navigateTo(pageName) {
+      clearInterval(timerInterval);
+      document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById("page-" + pageName);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageName);
+      });
+
+      window.location.hash = pageName;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (pageName === "student") renderDemoCodes();
+      if (pageName === "teacher") renderTeacherDashboard();
+      if (pageName === "superadmin" && sessionStorage.getItem("ta_sa") === "1") showSuperAdminPanel();
+    }
+
+    function renderDemoCodes() {
+      const box = document.getElementById("available-codes-list");
+      box.innerHTML = tests.map(t =>
+        `<span class="code-chip" onclick="document.getElementById('join-code').value='${t.code}'">${t.code} • ${escapeHTML(t.title.split('—')[0].trim())}</span>`
+      ).join("");
+    }
+
+    function startStudentExam(e) {
+      e.preventDefault();
+      const code = document.getElementById("join-code").value.trim().toUpperCase();
+      const name = document.getElementById("join-student-name").value.trim();
+
+      const foundTest = tests.find(t => t.code === code);
+      if (!foundTest) {
+        showToast("Xatolik: Bunday kodli test topilmadi!");
+        return;
+      }
+
+      currentExam = foundTest;
+      currentStudent = name;
+
+      navigateTo("exam");
+      document.getElementById("exam-title").textContent = foundTest.title;
+      document.getElementById("exam-student-info").textContent = `O‘quvchi: ${name} • Kod: ${foundTest.code}`;
+
+      const qContainer = document.getElementById("exam-questions-container");
+      qContainer.innerHTML = foundTest.questions.map((q, idx) => `
+        <div class="q-card">
+          <span class="pill" style="margin-bottom:10px;">Mavzu: ${escapeHTML(q.topic)}</span>
+          <p style="font-weight:700; font-size:1.05rem; margin-bottom:8px;">${idx + 1}. ${escapeHTML(q.text)}</p>
+          ${q.options.map(opt => {
+            const letter = opt.trim().charAt(0);
+            return `
+              <label class="option-row">
+                <input type="radio" name="q_${idx}" value="${letter}" />
+                <span>${escapeHTML(opt)}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      startTimer(foundTest.duration * 60);
+    }
+
+    function startTimer(seconds) {
+      let left = seconds;
+      const timerEl = document.getElementById("exam-timer");
+      clearInterval(timerInterval);
+
+      timerInterval = setInterval(() => {
+        const m = String(Math.floor(left / 60)).padStart(2, "0");
+        const s = String(left % 60).padStart(2, "0");
+        timerEl.textContent = `${m}:${s}`;
+        if (left <= 0) {
+          clearInterval(timerInterval);
+          submitStudentExam();
+        }
+        left--;
+      }, 1000);
+    }
+
+    function submitStudentExam() {
+      if (!currentExam) return;
+      clearInterval(timerInterval);
+
+      let correctCount = 0;
+      const topicStats = {};
+
+      currentExam.questions.forEach((q, idx) => {
+        if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, correct: 0 };
+        topicStats[q.topic].total++;
+
+        const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+        if (selected && selected.value === q.correct) {
+          correctCount++;
+          topicStats[q.topic].correct++;
+        }
+      });
+
+      const total = currentExam.questions.length;
+      const percent = Math.round((correctCount / total) * 100);
+
+      let weakestTopic = "Barchasi a'lo";
+      let lowestRate = 101;
+      for (const [topic, st] of Object.entries(topicStats)) {
+        const rate = Math.round((st.correct / st.total) * 100);
+        if (rate < lowestRate && rate < 100) {
+          lowestRate = rate;
+          weakestTopic = `${topic} (${rate}%)`;
+        }
+      }
+
+      results.unshift({
+        student: currentStudent,
+        code: currentExam.code,
+        score: `${correctCount}/${total} (${percent}%)`,
+        weakest: weakestTopic
+      });
+      saveStorage();
+
+      navigateTo("result");
+      document.getElementById("result-summary-box").innerHTML = `
+        <span class="pill">YAKUNIY NATIJA</span>
+        <h2 style="font-size:1.9rem; margin-bottom:6px;"><span class="animated-heading">${escapeHTML(currentStudent)} — ${percent}% (${correctCount}/${total})</span></h2>
+        <p style="color:var(--text-muted);">Test: ${escapeHTML(currentExam.title)}</p>
+      `;
+
+      const barsBox = document.getElementById("topic-analytics-bars");
+      barsBox.innerHTML = Object.entries(topicStats).map(([topic, st]) => {
+        const rate = Math.round((st.correct / st.total) * 100);
+        const grad = rate >= 80
+          ? "linear-gradient(90deg, #06B6D4, #10B981)"
+          : rate >= 50
+          ? "linear-gradient(90deg, #8B5CF6, #F59E0B)"
+          : "linear-gradient(90deg, #EC4899, #F43F5E)";
+        const advice = rate < 70 ? " — Qayta takrorlash tavsiya etiladi!" : " — Yaxshi o‘zlashtirilgan";
+        return `
+          <div class="topic-row">
+            <div class="topic-head">
+              <strong>${escapeHTML(topic)} <span style="color:var(--cyan); font-weight:500; font-size:0.84rem;">${advice}</span></strong>
+              <span style="font-family:var(--font-mono);">${st.correct}/${st.total} (${rate}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${rate}%; background:${grad};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function createNewTest(e) {
+      e.preventDefault();
+      const title = document.getElementById("t-title").value.trim();
+      const duration = parseInt(document.getElementById("t-duration").value, 10);
+      const rawLines = document.getElementById("t-raw-questions").value.trim().split("\n").filter(Boolean);
+
+      const parsedQuestions = [];
+      for (const line of rawLines) {
+        const parts = line.split("|").map(p => p.trim());
+        if (parts.length < 7) {
+          showToast("Format xatosi: Har bir qatorda 7 ta qism '|' bilan ajratilgan bo‘lishi kerak.");
+          return;
+        }
+        const ansPart = parts[6].toUpperCase().replace("JAVOB:", "").trim();
+        parsedQuestions.push({
+          text: parts[0],
+          topic: parts[1],
+          options: [parts[2], parts[3], parts[4], parts[5]],
+          correct: ansPart.charAt(0)
+        });
+      }
+
+      const randomCode = "TST" + Math.floor(100 + Math.random() * 900);
+      tests.unshift({ code: randomCode, title, duration, questions: parsedQuestions });
+      saveStorage();
+      renderTeacherDashboard();
+      showToast(`Test yaratildi! O‘quvchilar uchun kod: ${randomCode}`);
+    }
+
+    function renderTeacherDashboard() {
+      document.getElementById("teacher-tests-tbody").innerHTML = tests.map(t => {
+        const count = results.filter(r => r.code === t.code).length;
+        return `
+          <tr>
+            <td><strong>${escapeHTML(t.title)}</strong></td>
+            <td style="font-family:var(--font-mono); color:var(--cyan); font-weight:800;">${t.code}</td>
+            <td>${t.questions.length} ta</td>
+            <td>${count} kishi</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("teacher-results-tbody").innerHTML = results.length
+        ? results.map(r => `
+          <tr>
+            <td><strong>${escapeHTML(r.student)}</strong></td>
+            <td style="font-family:var(--font-mono);">${r.code}</td>
+            <td style="color:var(--magenta); font-weight:700;">${r.score}</td>
+            <td style="color:var(--warning); font-size:0.84rem;">${escapeHTML(r.weakest)}</td>
+          </tr>
+        `).join("")
+        : '<tr><td colspan="4" style="color:var(--text-muted); text-align:center;">Hali hech kim test topshirmagan.</td></tr>';
+    }
+
+    async function loginSuperAdmin() {
+      const pass = document.getElementById("sa-pass").value;
+      const hash = await sha256(pass);
+      if (hash === SA_HASH) {
+        sessionStorage.setItem("ta_sa", "1");
+        document.getElementById("sa-pass").value = "";
+        document.getElementById("sa-err").style.display = "none";
+        showSuperAdminPanel();
+      } else {
+        const err = document.getElementById("sa-err");
+        err.textContent = "Noto‘g‘ri maxfiy kalit!";
+        err.style.display = "block";
+      }
+    }
+
+    function showSuperAdminPanel() {
+      document.getElementById("sa-login-box").style.display = "none";
+      document.getElementById("sa-panel").style.display = "block";
+      document.getElementById("sa-total-tests").textContent = tests.length;
+      document.getElementById("sa-total-attempts").textContent = results.length;
+
+      document.getElementById("sa-tests-tbody").innerHTML = tests.map(t => `
+        <tr>
+          <td style="font-family:var(--font-mono); color:var(--cyan);">${t.code}</td>
+          <td>${escapeHTML(t.title)}</td>
+          <td>${t.questions.length} ta savol</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteTest('${t.code}')">O‘chirish</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function deleteTest(code) {
+      tests = tests.filter(t => t.code !== code);
+      saveStorage();
+      showSuperAdminPanel();
+      showToast("Test o‘chirildi.");
+    }
+
+    function logoutSuperAdmin() {
+      sessionStorage.removeItem("ta_sa");
+      document.getElementById("sa-panel").style.display = "none";
+      document.getElementById("sa-login-box").style.display = "block";
+    }
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // Sahifa ochilganda URL hash bo'yicha kerakli sahifani yuklash
+    const initialHash = window.location.hash.replace("#", "");
+    if (["home", "student", "teacher", "pricing", "superadmin"].includes(initialHash)) {
+      navigateTo(initialHash);
+    } else {
+      renderDemoCodes();
+    }
+  </script>
+</body>
+</html>
